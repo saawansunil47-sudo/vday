@@ -11,8 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-  <link rel="stylesheet" href="style.css?v=17">
-  <script src="script.js?v=18" defer></script>
+  <link rel="stylesheet" href="style.css?v=19">
+  <script src="script.js?v=19" defer></script>
+  <script src="bouquet.js?v=19" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#memories">Skip to our photos</a>
@@ -283,7 +284,7 @@
 
 
     <section id="play-together" class="section play-section">
-      <div class="section-heading"><p class="small-label">pick something, make something</p><h2>Come play with me.</h2><p class="section-intro">Three tiny ways to turn this page into something made by us.</p></div>
+      <div class="section-heading"><p class="small-label">pick something, make something</p><h2>Come play with me.</h2><p class="section-intro">A song for the moment. Flowers just because.</p></div>
       <div class="play-grid">
         <article class="interactive-card record-roulette-card">
           <p class="widget-number">08</p><h3>Let the record choose.</h3><p class="widget-intro">Spin it and surrender the aux.</p>
@@ -296,7 +297,7 @@
       </div>
 
       <article class="interactive-card bouquet-builder">
-        <p class="widget-number">09</p><h3>Build a bouquet.</h3><p class="widget-intro">Pick up to nine flowers. No wilting, no suspiciously expensive florist.</p>
+        <p class="widget-number">09</p><h3>Build a bouquet.</h3><p class="widget-intro">A few favourite flowers, gathered close and tied with love. Pick up to nine stems.</p>
         <div class="flower-picker" role="group" aria-label="Choose flowers">
           <button type="button" data-flower="0" data-flower-name="rose" aria-label="Add a rose"><span class="flower-art" data-index="0" aria-hidden="true"></span><span class="flower-name">rose</span></button>
           <button type="button" data-flower="1" data-flower-name="sunflower" aria-label="Add a sunflower"><span class="flower-art" data-index="1" aria-hidden="true"></span><span class="flower-name">sunflower</span></button>
@@ -307,27 +308,13 @@
           <button type="button" data-flower="6" data-flower-name="lily" aria-label="Add a lily"><span class="flower-art" data-index="6" aria-hidden="true"></span><span class="flower-name">lily</span></button>
           <button type="button" data-flower="7" data-flower-name="chrysanthemum" aria-label="Add a chrysanthemum"><span class="flower-art" data-index="7" aria-hidden="true"></span><span class="flower-name">chrysanthemum</span></button>
         </div>
-        <div id="bouquet-stage" class="bouquet-stage" aria-live="polite"><p>tap a flower to begin</p></div>
+        <p id="bouquet-count" class="bouquet-count">0 / 9 stems</p>
+        <div id="bouquet-stage" class="bouquet-stage"></div>
         <div class="widget-actions"><button type="button" class="text-button" id="bouquet-undo">Undo</button><button type="button" class="text-button" id="bouquet-clear">Clear</button><button type="button" class="ink-button" id="bouquet-save">Save wrapped bouquet</button></div>
         <p id="bouquet-status" class="widget-status" aria-live="polite"></p>
       </article>
 
-      <article class="interactive-card doodle-card">
-        <p class="widget-number">10</p><h3>Leave a little doodle.</h3><p class="widget-intro">Draw something sweet, stupid or completely incomprehensible. Save it when it feels finished.</p>
-        <div class="doodle-toolbar" aria-label="Drawing controls">
-          <div class="ink-colors" role="group" aria-label="Choose ink colour">
-            <button type="button" class="ink-swatch active" data-ink="#be4168" style="--ink:#be4168" aria-label="Pink ink"></button>
-            <button type="button" class="ink-swatch" data-ink="#b58435" style="--ink:#b58435" aria-label="Gold ink"></button>
-            <button type="button" class="ink-swatch" data-ink="#22243a" style="--ink:#22243a" aria-label="Midnight ink"></button>
-          </div>
-          <label for="brush-size">Brush <input id="brush-size" type="range" min="2" max="22" value="6"></label>
-          <button type="button" class="text-button" id="doodle-undo">Undo</button>
-          <button type="button" class="text-button" id="doodle-clear">Clear</button>
-          <button type="button" class="ink-button" id="doodle-save">Save drawing</button>
-        </div>
-        <canvas id="doodle-canvas" width="900" height="480" aria-label="A blank drawing canvas"></canvas>
-        <p id="doodle-status" class="widget-status" aria-live="polite"></p>
-      </article>
+
     </section>
 
 
@@ -394,3 +381,4 @@
   <div class="easter-toast" id="easter-toast" role="status" aria-live="polite"></div>
 </body>
 </html>
+
